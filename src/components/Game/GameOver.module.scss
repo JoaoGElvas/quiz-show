@@ -1,0 +1,100 @@
+@import "../../styles/variables.scss";
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  text-align: center;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.trophyIcon {
+  color: #fbbf24; // Dourado
+  width: 120px;
+  height: 120px;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+  animation: bounce 2s infinite;
+}
+
+.title {
+  font-size: 1.5rem;
+  color: $secondary-color;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.winnerName {
+  font-size: 4rem;
+  font-weight: 900;
+  margin: 10px 0 2rem 0;
+  background: linear-gradient(45deg, $primary-color, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.1;
+}
+
+.scoreBoard {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  background: white;
+  padding: 1.5rem;
+  border-radius: $border-radius;
+  box-shadow: $shadow-md;
+
+  div {
+    display: flex;
+    flex-direction: column;
+
+    strong {
+      color: $secondary-color;
+      font-size: 0.9rem;
+    }
+    span {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: $text-main;
+    }
+  }
+}
+
+.restartBtn {
+  background: $text-main;
+  color: white;
+  padding: 1rem 3rem;
+  font-size: 1.2rem;
+  border-radius: 50px;
+  font-weight: bold;
+  transition: transform 0.2s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+  &:hover {
+    transform: scale(1.05);
+    background: black;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
