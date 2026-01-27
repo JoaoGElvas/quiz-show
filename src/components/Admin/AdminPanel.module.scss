@@ -1,59 +1,153 @@
-@import "../../styles/variables.scss";
+@use "../../styles/variables.scss" as *;
 
 .container {
-  background: $card-bg;
-  padding: 2rem;
-  border-radius: $border-radius;
-  box-shadow: $shadow-md;
-  max-width: 600px;
-  margin: 0 auto;
+  min-height: 100vh;
+  background-color: $bg-white;
+  padding: 3rem 1.5rem;
+  color: $secondary-color;
+  font-family: "Inter", sans-serif;
+}
 
-  h2 {
-    color: $primary-color;
-    margin-top: 0;
+.wrapper {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 3rem;
+  text-align: left;
+  border-left: 5px solid $primary-color;
+  padding-left: 1.5rem;
+
+  .mainTitle {
+    font-size: 2.5rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin: 0;
+  }
+  .subtitle {
+    color: rgba($secondary-color, 0.7);
+    margin-top: 0.5rem;
   }
 }
 
-.formGroup {
-  margin-bottom: 1rem;
+.section {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+  border: 1px solid $light-border;
 
-  label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-  }
-  input,
-  select {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 1rem;
-    &:focus {
-      outline: 2px solid $primary-color;
-      border-color: transparent;
+  .sectionHeader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    color: $primary-color;
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: $secondary-color;
+      margin: 0;
     }
   }
 }
 
-.teamsGrid {
+.formGroup {
+  margin-bottom: 1.5rem;
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+    color: rgba($secondary-color, 0.6);
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 2px solid $light-border;
+    border-radius: 10px;
+    font-size: 1rem;
+    color: $secondary-color;
+    transition: all 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $primary-color;
+      background-color: rgba($primary-color, 0.05);
+    }
+  }
+}
+
+.teamsGrid,
+.optionsGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  gap: 1.5rem;
+}
+
+.addBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 1rem;
+  background-color: transparent;
+  border: 2px dashed $primary-color;
+  color: $secondary-color;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    background-color: $primary-color;
+    color: white;
+    border-style: solid;
+  }
+}
+
+.actions {
+  margin-top: 3rem;
+  padding-bottom: 5rem;
 }
 
 .playBtn {
   width: 100%;
-  padding: 1rem;
-  background: $primary-color;
+  padding: 1.2rem;
+  background-color: $tertiary-color;
   color: white;
-  font-weight: bold;
-  border-radius: 8px;
+  border: none;
+  border-radius: 14px;
   font-size: 1.1rem;
-  transition: opacity 0.2s;
+  font-weight: 800;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba($tertiary-color, 0.3);
+  transition: all 0.3s ease;
 
   &:hover {
-    opacity: 0.9;
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+    box-shadow: 0 15px 25px rgba($tertiary-color, 0.4);
+  }
+}
+
+@media (max-width: 600px) {
+  .teamsGrid,
+  .optionsGrid {
+    grid-template-columns: 1fr;
   }
 }

@@ -1,100 +1,132 @@
-@import "../../styles/variables.scss";
+$primary-color: #a1c1be;
+$secondary-color: #59554e;
+$tertiary-color: #e2725b;
 
 .container {
+  min-height: 100vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 80vh;
+  background-color: #fafafa;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.wrapper {
   text-align: center;
-  animation: fadeIn 0.5s ease-in;
+  max-width: 600px;
+  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.trophyIcon {
-  color: #fbbf24; // Dourado
-  width: 120px;
-  height: 120px;
+.iconContainer {
+  margin-bottom: 2rem;
+  .trophyIcon {
+    width: 100px;
+    height: 100px;
+    color: $primary-color; // Teal em vez de dourado padrão para ser mais chic
+    filter: drop-shadow(0 10px 15px rgba($primary-color, 0.3));
+    animation: floating 3s ease-in-out infinite;
+  }
+}
+
+.topTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: $tertiary-color;
+  letter-spacing: 4px;
   margin-bottom: 1rem;
-  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
-  animation: bounce 2s infinite;
-}
-
-.title {
-  font-size: 1.5rem;
-  color: $secondary-color;
-  margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 2px;
 }
 
 .winnerName {
-  font-size: 4rem;
+  font-size: clamp(3rem, 10vw, 5rem);
   font-weight: 900;
-  margin: 10px 0 2rem 0;
-  background: linear-gradient(45deg, $primary-color, #8b5cf6);
+  color: $secondary-color;
+  line-height: 1;
+  margin-bottom: 3rem;
+  letter-spacing: -2px;
+  // Degradê sutil usando sua paleta
+  background: linear-gradient(to right, $secondary-color, $primary-color);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  line-height: 1.1;
 }
 
-.scoreBoard {
+.finalScore {
   display: flex;
-  gap: 2rem;
-  margin-bottom: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
   background: white;
-  padding: 1.5rem;
-  border-radius: $border-radius;
-  box-shadow: $shadow-md;
+  padding: 2rem 3rem;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  margin-bottom: 4rem;
+  border: 1px solid #eee;
 
-  div {
+  .teamResult {
     display: flex;
     flex-direction: column;
 
-    strong {
+    .teamLabel {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #aaa;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .points {
+      font-size: 2rem;
+      font-weight: 800;
       color: $secondary-color;
-      font-size: 0.9rem;
     }
-    span {
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: $text-main;
-    }
+  }
+
+  .divider {
+    width: 1px;
+    height: 40px;
+    background: #eee;
   }
 }
 
 .restartBtn {
-  background: $text-main;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background-color: $secondary-color;
   color: white;
-  padding: 1rem 3rem;
-  font-size: 1.2rem;
-  border-radius: 50px;
-  font-weight: bold;
-  transition: transform 0.2s;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  padding: 1.2rem 3rem;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px rgba($secondary-color, 0.2);
 
   &:hover {
-    transform: scale(1.05);
-    background: black;
+    background-color: $tertiary-color;
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba($tertiary-color, 0.3);
   }
 }
 
-@keyframes fadeIn {
+@keyframes floating {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(40px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
-  }
-}
-
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-15px);
   }
 }

@@ -1,0 +1,215 @@
+@use "../../styles/variables.scss" as *;
+
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: $bg-white;
+  color: $secondary-color;
+  font-family: "Inter", sans-serif;
+  overflow: hidden; // Impede scroll indesejado
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 8%;
+
+  .logo {
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: $secondary-color;
+    font-size: 1.2rem;
+  }
+}
+
+.signUpBtn {
+  background-color: $tertiary-color;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.8rem;
+  border-radius: 50px; // Estilo pílula, mais moderno
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+  }
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10%;
+  gap: 4rem;
+}
+
+.heroText {
+  max-width: 550px;
+
+  .title {
+    font-size: clamp(3.5rem, 8vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    color: $secondary-color;
+    margin-bottom: 1.5rem;
+    letter-spacing: -2px;
+  }
+
+  .tagline {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: rgba($secondary-color, 0.8);
+    margin-bottom: 3rem;
+    border-left: 4px solid $primary-color;
+    padding-left: 1.5rem;
+  }
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.primaryBtn {
+  background-color: $secondary-color;
+  color: white;
+  border: none;
+  padding: 1.2rem 2.2rem;
+  border-radius: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: $tertiary-color;
+    box-shadow: 0 10px 20px rgba($tertiary-color, 0.3);
+  }
+}
+
+.secondaryBtn {
+  background-color: transparent;
+  color: $secondary-color;
+  border: 2px solid $primary-color;
+  padding: 1.2rem 2.2rem;
+  border-radius: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: $primary-color;
+    color: white;
+  }
+}
+
+.visualSide {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.imageContainer {
+  position: relative;
+  width: 550px;
+  height: 600px; // Altura maior para a cabeça sair
+  display: flex;
+  align-items: flex-end; // Alinha os personagens na base
+  justify-content: center;
+}
+
+.abstractShape {
+  position: absolute;
+  bottom: -50px; // Move a forma para baixo
+  width: 550px;
+  height: 550px;
+  background-color: $primary-color;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  animation: morph 8s ease-in-out infinite;
+  z-index: 1;
+}
+
+.imageInside,
+.imageOutside {
+  position: absolute;
+  bottom: -50px; // Alinha com a forma
+  width: 120%; // Imagem maior que o container
+  height: auto;
+  object-fit: contain;
+  z-index: 2;
+  // Previne que a imagem fique gigante se o arquivo for enorme
+  max-height: 700px;
+}
+
+// Essa imagem é cortada pela forma (efeito "dentro")
+.imageInside {
+  z-index: 2;
+  // Aplica a mesma animação de borda da forma para cortar a imagem
+  animation: morph 8s ease-in-out infinite;
+  background-color: transparent;
+  // Força a imagem a ser cortada pelo border-radius da forma
+  mask-image: radial-gradient(white, black);
+  overflow: hidden;
+  // O segredo para cortar:
+  clip-path: circle(
+    50% at 50% 50%
+  ); // Ou use o mesmo border-radius se preferir fixo
+}
+
+// Essa imagem fica POR CIMA e mostra o que sai (efeito 3D)
+.imageOutside {
+  z-index: 3;
+  // Cortamos a parte de baixo desta imagem para ela não "vazar" fora da forma
+  // O polígono abaixo diz: mostre do topo (0%) até o meio (60%)
+  clip-path: polygon(0 0, 100% 0, 100% 55%, 0 55%);
+  filter: drop-shadow(0 -10px 20px rgba(0, 0, 0, 0.1));
+}
+
+@keyframes morph {
+  0%,
+  100% {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+  50% {
+    border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
+  }
+}
+
+// Responsividade para não quebrar o layout
+@media (max-width: 968px) {
+  .content {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 4rem;
+  }
+  .heroText .tagline {
+    border-left: none;
+    border-top: 4px solid $primary-color;
+    padding-left: 0;
+    padding-top: 1rem;
+  }
+  .buttonGroup {
+    justify-content: center;
+  }
+  .imageContainer {
+    width: 300px;
+    height: 350px;
+    .abstractShape {
+      width: 300px;
+      height: 300px;
+    }
+  }
+}

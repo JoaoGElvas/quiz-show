@@ -1,89 +1,272 @@
-@import "../../styles/variables.scss";
+$primary-color: #a1c1be;
+$secondary-color: #59554e;
+$tertiary-color: #e2725b;
+$bg-light: #fafafa;
 
 .board {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
-  text-align: center;
+  padding: 2rem 1rem;
+  position: relative;
 }
 
+// Placar Moderno
 .scoreBoard {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  margin-bottom: 2rem;
+  margin-bottom: 3rem;
+  gap: 1rem;
+}
 
-  .teamCard {
-    background: white;
-    padding: 1rem 2rem;
-    border-radius: $border-radius;
-    box-shadow: $shadow-sm;
-    border: 2px solid transparent;
+.teamCard {
+  background: white;
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
 
-    &.active {
-      border-color: $primary-color;
-      transform: scale(1.05);
-      box-shadow: $shadow-md;
+  &.active {
+    border-color: $primary-color;
+    box-shadow: 0 10px 20px rgba($primary-color, 0.2);
+    transform: translateY(-5px);
+  }
+
+  .teamInfo {
+    text-align: left;
+    .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: #999;
+      font-weight: 700;
     }
-
     h3 {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 1.1rem;
       color: $secondary-color;
     }
-    p {
-      margin: 5px 0 0;
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: $primary-color;
-    }
+  }
+
+  .scoreValue {
+    font-size: 2rem;
+    font-weight: 900;
+    color: $primary-color;
+    margin-left: auto;
   }
 }
 
-.questionCard {
-  background: white;
-  padding: 3rem;
-  border-radius: $border-radius;
-  box-shadow: $shadow-md;
-  margin-bottom: 2rem;
+.gameStatus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: $secondary-color;
+  font-weight: 700;
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
 
-  h1 {
-    margin: 0;
-    font-size: 1.8rem;
-    color: $text-main;
+// Pergunta Section
+.questionSection {
+  text-align: center;
+  margin-bottom: 3rem;
+
+  .badgeWrapper {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 1.5rem;
   }
-  .valendo {
-    color: $success-color;
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
-    display: block;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-weight: bold;
+
+  .pointsBadge {
+    background: $secondary-color;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .attemptBadge {
+    background: #eee;
+    color: #666;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .questionText {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: $secondary-color;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
   }
 }
 
+// Opções de Resposta
 .optionsGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+  gap: 1.2rem;
 }
 
 .optionBtn {
   background: white;
-  border: 1px solid #cbd5e1;
+  border: 2px solid #eee;
   padding: 1.5rem;
-  border-radius: $border-radius;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
   text-align: left;
-  font-size: 1.1rem;
-  transition: all 0.2s;
 
-  &:hover {
-    background: #f1f5f9;
+  &:hover:not(:disabled) {
     border-color: $primary-color;
+    background-color: rgba($primary-color, 0.05);
+    transform: scale(1.02);
   }
 
-  span {
-    font-weight: bold;
+  &:disabled {
+    opacity: 0.5;
+    background: #f5f5f5;
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+
+  .optionLetter {
+    background: $bg-light;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: 800;
     color: $primary-color;
-    margin-right: 10px;
+    margin-right: 15px;
+    border: 1px solid #eee;
+  }
+
+  .optionText {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: $secondary-color;
+  }
+}
+
+// Buzzer Section (Quem apertou o sino)
+.buzzerSection {
+  background: white;
+  padding: 3rem;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+  border: 1px solid #eee;
+
+  h2 {
+    margin-bottom: 2rem;
+    color: $secondary-color;
+    font-weight: 800;
+  }
+}
+
+.buzzerButtons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+
+  button {
+    flex: 1;
+    padding: 1.5rem;
+    border: none;
+    border-radius: 16px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s;
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  .buzzerBtn1 {
+    background-color: $primary-color;
+  }
+  .buzzerBtn2 {
+    background-color: $tertiary-color;
+  }
+
+  .vsCircle {
+    width: 50px;
+    height: 50px;
+    background: #eee;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    color: #bbb;
+    font-size: 0.8rem;
+  }
+}
+
+.turnIndicator {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: $secondary-color;
+  font-size: 1.1rem;
+
+  strong {
+    color: $tertiary-color;
+    text-transform: uppercase;
+  }
+}
+
+// Feedback Overlay
+.feedbackOverlay {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 3rem 6rem;
+  border-radius: 30px;
+  font-size: 4rem;
+  font-weight: 900;
+  z-index: 100;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.feedbackCorrect {
+  background: $primary-color;
+  color: white;
+}
+.feedbackWrong {
+  background: $tertiary-color;
+  color: white;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
   }
 }

@@ -1,11 +1,11 @@
 import { create } from "zustand";
+import { GENERAL_KNOWLEDGE } from "@/data/questions";
 
 type Question = {
   id: string;
   text: string;
   options: string[];
   correctIndex: number;
-  // points removido, sempre será 10
 };
 
 type Team = {
@@ -15,36 +15,67 @@ type Team = {
 };
 
 type GameState = {
-  screen: "setup" | "playing" | "finished";
+  screen: "home" | "setup" | "playing" | "finished"; // Adicionado 'home'
   teams: { 1: Team; 2: Team };
   questions: Question[];
   currentQuestionIndex: number;
 
   // Controle da rodada
-  waitingForBuzzer: boolean; // Novo estado: true = ninguem respondeu ainda
+  waitingForBuzzer: boolean;
   currentTeamId: 1 | 2;
-  attemptsCount: number; // 0 = 10pts, 1 = 9pts, 2 = 8pts
+  attemptsCount: number;
+
+  // Controle Visual (Novos)
+  feedbackMessage: "ACERTOU!" | "ERROU!" | null;
+  disabledOptions: number[]; // Índices das opções que já foram tentadas e erradas
 
   // Actions
+  goToSetup: () => void;
+  startQuickGame: () => void; // Novo modo
   setTeamName: (id: 1 | 2, name: string) => void;
   addQuestion: (q: Question) => void;
   startGame: () => void;
-  setBuzzerWinner: (teamId: 1 | 2) => void; // Ação para dizer quem apertou
+  setBuzzerWinner: (teamId: 1 | 2) => void;
   handleAnswer: (optionIndex: number) => void;
   resetGame: () => void;
 };
 
 export const useGameStore = create<GameState>((set, get) => ({
-  screen: "setup",
+  screen: "home", // Começa na home
   teams: {
     1: { id: 1, name: "Time 1", score: 0 },
     2: { id: 2, name: "Time 2", score: 0 },
   },
   questions: [],
   currentQuestionIndex: 0,
-  waitingForBuzzer: true, // Começa esperando selecionar o time
+  waitingForBuzzer: true,
   currentTeamId: 1,
   attemptsCount: 0,
+  feedbackMessage: null,
+  disabledOptions: [],
+
+  goToSetup: () => set({ screen: "setup", questions: [] }),
+
+  startQuickGame: () => {
+    // Embaralha e pega 10 perguntas
+    const shuffled = [...GENERAL_KNOWLEDGE].sort(() => 0.5 - Math.random());
+    const selected = shuffled.slice(0, 10);
+
+    set({
+      questions: selected,
+      screen: "playing",
+      currentQuestionIndex: 0,
+      waitingForBuzzer: true,
+      attemptsCount: 0,
+      score: 0,
+      teams: {
+        1: { id: 1, name: "Time 1", score: 0 },
+        2: { id: 2, name: "Time 2", score: 0 },
+      },
+      feedbackMessage: null,
+      disabledOptions: [],
+    } as any);
+  },
 
   setTeamName: (id, name) =>
     set((state) => ({
@@ -59,31 +90,32 @@ export const useGameStore = create<GameState>((set, get) => ({
     set({
       screen: "playing",
       currentQuestionIndex: 0,
-      waitingForBuzzer: true, // Importante: começa travado
+      waitingForBuzzer: true,
       attemptsCount: 0,
+      feedbackMessage: null,
+      disabledOptions: [],
     });
   },
 
   setBuzzerWinner: (teamId) => {
-    set({
-      currentTeamId: teamId,
-      waitingForBuzzer: false,
-    });
+    set({ currentTeamId: teamId, waitingForBuzzer: false });
   },
 
-  handleAnswer: (optionIndex) => {
+  handleAnswer: async (optionIndex) => {
     const state = get();
+    // Se já tiver feedback na tela ou opção desabilitada, ignora o clique
+    if (state.feedbackMessage || state.disabledOptions.includes(optionIndex))
+      return;
+
     const question = state.questions[state.currentQuestionIndex];
     const isCorrect = optionIndex === question.correctIndex;
-
-    // Regra Fixa: Base 10 pontos.
-    // 1ª tentativa (0): 10 pontos
-    // 2ª tentativa (1): 9 pontos
-    // 3ª tentativa (2): 8 pontos
     const pointsToAward = 10 - state.attemptsCount;
 
     if (isCorrect) {
-      // Acertou: Pontua e vai pra próxima
+      // 1. Mostra ACERTOU
+      set({ feedbackMessage: "ACERTOU!" });
+
+      // 2. Pontua imediatamente visualmente
       set((prev) => ({
         teams: {
           ...prev.teams,
@@ -92,47 +124,74 @@ export const useGameStore = create<GameState>((set, get) => ({
             score: prev.teams[prev.currentTeamId].score + pointsToAward,
           },
         },
-        currentQuestionIndex: prev.currentQuestionIndex + 1,
-        attemptsCount: 0,
-        waitingForBuzzer: true, // Trava novamente para a próxima pergunta
       }));
 
-      if (get().currentQuestionIndex >= get().questions.length) {
-        set({ screen: "finished" });
-      }
-    } else {
-      // Errou
-      if (state.attemptsCount >= 2) {
-        // Já erraram 3 vezes (0, 1, 2). Ninguém pontua.
-        alert(
-          `Ninguém acertou! A resposta era: ${
-            question.options[question.correctIndex]
-          }`
-        );
-        set((prev) => ({
-          currentQuestionIndex: prev.currentQuestionIndex + 1,
-          attemptsCount: 0,
-          waitingForBuzzer: true, // Próxima pergunta
-        }));
-
-        if (get().currentQuestionIndex >= get().questions.length) {
+      // 3. Espera 2 segundos e vai para próxima
+      setTimeout(() => {
+        const { currentQuestionIndex, questions } = get();
+        if (currentQuestionIndex + 1 >= questions.length) {
           set({ screen: "finished" });
+        } else {
+          set((prev) => ({
+            currentQuestionIndex: prev.currentQuestionIndex + 1,
+            attemptsCount: 0,
+            waitingForBuzzer: true,
+            feedbackMessage: null,
+            disabledOptions: [],
+          }));
         }
-      } else {
-        // Errou, passa a vez automaticamente para o outro time
-        alert("Errou! Passa a vez.");
-        set((prev) => ({
-          attemptsCount: prev.attemptsCount + 1,
-          currentTeamId: prev.currentTeamId === 1 ? 2 : 1, // Troca automática
-        }));
-      }
+      }, 2000);
+    } else {
+      // ERROU
+      // 1. Marca como Erro, Desabilita botão e mostra mensagem
+      set((prev) => ({
+        feedbackMessage: "ERROU!",
+        disabledOptions: [...prev.disabledOptions, optionIndex],
+      }));
+
+      // 2. Espera 1.5s para ler "ERROU"
+      setTimeout(() => {
+        const currentState = get();
+
+        // Verifica se estourou tentativas (3 erros = 0, 1, 2)
+        if (currentState.attemptsCount >= 2) {
+          alert(
+            `Ninguém acertou! A resposta era: ${
+              question.options[question.correctIndex]
+            }`
+          );
+          // Próxima pergunta
+          if (
+            currentState.currentQuestionIndex + 1 >=
+            currentState.questions.length
+          ) {
+            set({ screen: "finished" });
+          } else {
+            set((prev) => ({
+              currentQuestionIndex: prev.currentQuestionIndex + 1,
+              attemptsCount: 0,
+              waitingForBuzzer: true,
+              feedbackMessage: null,
+              disabledOptions: [],
+            }));
+          }
+        } else {
+          // Ainda tem chance, passa a vez
+          set((prev) => ({
+            attemptsCount: prev.attemptsCount + 1,
+            currentTeamId: prev.currentTeamId === 1 ? 2 : 1, // Troca time
+            feedbackMessage: null, // Remove o banner de "ERROU" para continuar jogo
+          }));
+        }
+      }, 1500);
     }
   },
 
   resetGame: () =>
     set({
-      screen: "setup",
+      screen: "home",
       currentQuestionIndex: 0,
-      waitingForBuzzer: true,
+      feedbackMessage: null,
+      disabledOptions: [],
     } as any),
 }));

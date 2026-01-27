@@ -1,12 +1,31 @@
-$primary-color: #2563eb;
-$secondary-color: #475569;
+// Colors
+$primary-color: #a1c1be;
+$secondary-color: #59554e;
+$tertiary-color: #e2725b;
+$bg-white: #fafafa;
 $success-color: #10b981;
 $error-color: #ef4444;
-$background: #f8fafc;
+$background: #ffffff;
 $card-bg: #ffffff;
 $text-main: #1e293b;
+$border-color: #cbd5e1;
+$light-bg: #f1f5f9;
+$light-border: #e2e8f0;
+$gray-text: #64748b;
+$gold-color: #fbbf24;
+$purple-accent: #8b5cf6;
+$dark-text: #000000;
+$success-light: #dcfce7;
+$success-dark: #15803d;
+$error-light: #fee2e2;
+$error-dark: #b91c1c;
+$light-error-bg: #fca5a5;
+$dark-bg: #1e293b;
+
+// Styles
 $border-radius: 12px;
 $font-family: "Inter", sans-serif;
 
+// Shadows
 $shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
 $shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
